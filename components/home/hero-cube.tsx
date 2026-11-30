@@ -106,12 +106,10 @@ export function HeroCube() {
   };
 
   const btn =
-    "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 text-sm font-medium text-white backdrop-blur transition-colors hover:border-white/40 hover:bg-white/10 disabled:opacity-40";
+    "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border bg-background/50 px-4 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-background/80 disabled:opacity-40";
 
   return (
     <div className="relative flex flex-col items-center gap-4">
-      {/* glow under the cube */}
-      <div aria-hidden="true" className="absolute top-1/2 left-1/2 size-[70%] -translate-x-1/2 -translate-y-[60%] rounded-full bg-[#ec4899]/30 blur-[80px]" />
       <div className="relative aspect-square w-full max-w-[30rem]">
         <CubePlayer
           setup={step.setup}
@@ -126,8 +124,8 @@ export function HeroCube() {
           label={`3D Rubik's Cube showing: ${step.label}`}
         />
       </div>
-      <p className="relative font-mono text-sm text-white/70" aria-live="polite">
-        <Sparkles className="mr-1.5 inline size-4 text-[#fcd34d]" aria-hidden="true" />
+      <p className="relative font-mono text-sm text-muted-foreground" aria-live="polite">
+        <Sparkles className="mr-1.5 inline size-4 text-primary" aria-hidden="true" />
         {step.label}
       </p>
       <div className="relative flex flex-wrap justify-center gap-2" role="group" aria-label="Cube controls">

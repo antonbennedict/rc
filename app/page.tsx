@@ -60,16 +60,12 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-20">
       {/* ---------- Hero: dark stage with a live cube ---------- */}
-      <section aria-labelledby="hero-title" className="hero-stage relative -mt-4 overflow-hidden rounded-[2rem] text-white">
+      <section aria-labelledby="hero-title" className="glass-card relative -mt-4 overflow-hidden rounded-[2rem]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="hero-grid absolute inset-0" />
-          <div className="hero-blob top-[-10%] left-[-5%] size-72 bg-[#ec4899]" />
-          <div className="hero-blob right-[-8%] bottom-[-15%] size-80 bg-[#3b82f6]" style={{ animationDelay: "-6s" }} />
-          <div className="hero-blob top-[40%] left-[35%] size-56 bg-[#f97316] opacity-30" style={{ animationDelay: "-11s" }} />
           {STICKERS.map((s, i) => (
             <span
               key={i}
-              className="hero-sticker hidden sm:block"
+              className="hero-sticker hidden opacity-70 sm:block"
               style={{ width: s.s, height: s.s, top: s.top, left: s.left, background: s.c, animationDelay: s.d, ["--r" as string]: s.r }}
             />
           ))}
@@ -77,36 +73,36 @@ export default function Home() {
 
         <div className="relative grid items-center gap-8 px-6 py-12 sm:px-10 lg:grid-cols-[1.05fr_1fr] lg:py-16">
           <div className="flex flex-col gap-6">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border bg-background/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">
               <span className="size-1.5 animate-pulse rounded-full bg-[#22c55e]" aria-hidden="true" />
               Free · runs in your browser · no sign-up
             </span>
             <h1 id="hero-title" className="text-5xl leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-7xl">
-              Get <span className="gradient-text">faster</span>
+              Get <span className="text-primary">faster</span>
               <br />
               at the cube.
             </h1>
-            <p className="max-w-md text-lg text-white/70">
+            <p className="max-w-md text-lg text-muted-foreground">
               A speedcubing timer, every CFOP algorithm checked on a virtual cube, and a trainer that keeps drilling the
               cases you are slowest at.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/timer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#ec4899] px-6 font-semibold text-[#1a0b14] shadow-lg shadow-[#ec4899]/30 transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-primary/90"
               >
                 <Timer className="size-5" aria-hidden="true" /> Start timing
               </Link>
               <Link
                 href="/trainer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 font-semibold text-white backdrop-blur transition-colors hover:border-white/50 hover:bg-white/10"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border bg-background/50 px-6 font-semibold transition-colors hover:border-primary/50 hover:bg-background/80"
               >
                 Train algorithms <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <p className="text-sm text-white/50">
+            <p className="text-sm text-muted-foreground">
               On the timer, hold{" "}
-              <kbd className="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-mono text-xs text-white/80">space</kbd>{" "}
+              <kbd className="rounded border bg-background/70 px-1.5 py-0.5 font-mono text-xs text-foreground">space</kbd>{" "}
               until it turns green.
             </p>
           </div>
@@ -206,16 +202,15 @@ export default function Home() {
 
       {/* ---------- Final CTA ---------- */}
       <Reveal>
-        <section className="hero-stage relative overflow-hidden rounded-[2rem] px-6 py-14 text-center text-white">
-          <div aria-hidden="true" className="hero-grid absolute inset-0" />
+        <section className="glass-card relative overflow-hidden rounded-[2rem] px-6 py-14 text-center">
           <div className="relative flex flex-col items-center gap-5">
             <h2 className="max-w-xl text-4xl font-bold sm:text-5xl">
-              Grab your cube. <span className="gradient-text">Hit space.</span>
+              Grab your cube. <span className="text-primary">Hit space.</span>
             </h2>
-            <p className="max-w-md text-white/70">Your first solve is one tap away. Your PB is a few thousand more.</p>
+            <p className="max-w-md text-muted-foreground">Your first solve is one tap away. Your PB is a few thousand more.</p>
             <Link
               href="/timer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#ec4899] px-7 font-semibold text-[#1a0b14] shadow-lg shadow-[#ec4899]/30 transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 font-semibold text-primary-foreground transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-primary/90"
             >
               Open the timer <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
