@@ -7,9 +7,10 @@ import { StatusControl } from "@/components/algorithms/status-control";
 import { CaseDiagram } from "@/components/cube/case-diagram";
 import { CubePlayer, type CubePlayerHandle, type PlaybackState } from "@/components/cube/cube-player";
 import { PlaybackControls } from "@/components/cube/playback-controls";
+import { AddToPlaylist } from "@/components/playlists/add-to-playlist";
 import { Button } from "@/components/ui/button";
 import type { AlgCase, CaseSet } from "@/data/types";
-import { moveCount, playableAlg } from "@/lib/cases";
+import { moveCount, playableAlg, whereIs } from "@/lib/cases";
 import { cn } from "@/lib/utils";
 
 export function CaseDetail({ c, set }: { c: AlgCase; set: CaseSet }) {
@@ -34,6 +35,11 @@ export function CaseDetail({ c, set }: { c: AlgCase; set: CaseSet }) {
           <p className="mb-2 text-sm font-medium">Learning status</p>
           <StatusControl id={c.id} caseName={c.name} />
         </div>
+        <AddToPlaylist id={c.id} caseName={c.name} />
+        <p className="text-sm">
+          <span className="font-medium">Where: </span>
+          <span className="text-muted-foreground">{whereIs(c)}</span>
+        </p>
         {c.notes && <p className="text-sm text-muted-foreground">{c.notes}</p>}
         <p className="text-xs text-muted-foreground">
           Setup (yellow top, green front): <AlgText alg={c.setup} className="text-xs" />

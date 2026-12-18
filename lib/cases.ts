@@ -38,3 +38,32 @@ export const SET_BLURB: Record<CaseSet, string> = {
   oll: "Orient the last layer so the top is all yellow. 57 cases.",
   pll: "Permute the last layer to solve the cube. 21 cases.",
 };
+
+const F2L_WHERE: Record<string, string> = {
+  "Basic Inserts": "Corner and edge in the top layer, already set up for a short insert",
+  "White Facing Up": "Corner in the top layer with its white sticker facing up",
+  "White Facing Side": "Corner in the top layer with its white sticker facing the side",
+  "Corner in Slot": "Corner already in the front-right slot, edge in the top layer",
+  "Edge in Slot": "Edge already in the front-right slot, corner in the top layer",
+  "Both in Slot": "Corner and edge both stuck in the front-right slot",
+};
+
+const PLL_WHERE: Record<string, string> = {
+  "Adjacent Swap": "Yellow top solved; last-layer corners need an adjacent swap",
+  "Diagonal Swap": "Yellow top solved; last-layer corners need a diagonal swap",
+  "Edges Only": "Yellow top solved; corners already placed, only edges move",
+  "G Perms": "Yellow top solved; corners and edges both cycle",
+};
+
+/** Plain-language description of where the pieces are for a case. */
+export function whereIs(c: AlgCase & { set?: CaseSet }): string {
+  const set = c.set ?? setOf(c.id);
+  if (set === "f2l") return F2L_WHERE[c.group] ?? c.group;
+  if (set === "oll") return `${c.group} pattern on the yellow top`;
+  return PLL_WHERE[c.group] ?? `Yellow top solved, ${c.group}`;
+}
+
+/** Case ids in library order (F2L, OLL, PLL; then the set's own order). */
+const ORDER = new Map(SETS.flatMap((s) => CASES[s]).map((c, i) => [c.id, i]));
+export const sortCaseIds = (ids: string[]) =>
+  ids.filter((id) => ORDER.has(id)).sort((a, b) => ORDER.get(a)! - ORDER.get(b)!);

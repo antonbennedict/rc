@@ -2,10 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 import { useLearning } from "./learning";
+import { usePlaylists } from "./playlists";
 import { useTimer } from "./timer";
 import { useTrainer } from "./trainer";
 
-const stores = [useLearning, useTimer, useTrainer];
+const stores = [useLearning, usePlaylists, useTimer, useTrainer];
 
 /** Called once on mount; stores use skipHydration so server and first client render match. */
 export function rehydrateStores() {

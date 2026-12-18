@@ -2,6 +2,7 @@
 export const NAV = [
   { href: "/notation", label: "Notation" },
   { href: "/algorithms", label: "Algorithms" },
+  { href: "/playlists", label: "Playlists" },
   { href: "/timer", label: "Timer" },
   { href: "/trainer", label: "Trainer" },
   { href: "/about", label: "About" },
