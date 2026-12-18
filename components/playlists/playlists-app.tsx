@@ -271,7 +271,7 @@ function PlaylistView({ playlist, onBack }: { playlist: Playlist; onBack: () => 
                 </h3>
                 <p className="mt-0.5 text-sm text-muted-foreground">{whereIs(getCase(sec.ids[0])!)}</p>
               </div>
-              <ul className="flex flex-col gap-2">
+              <ul className="grid gap-2 sm:grid-cols-2">
                 {sec.ids.map((id) => (
                   <CaseRow key={id} id={id} learned={statusOf(status, id) === "learned"} onRemove={() => removeCases(playlist.id, [id])} />
                 ))}
@@ -300,13 +300,15 @@ function CaseRow({ id, learned, onRemove }: { id: string; learned: boolean; onRe
   const c = getCase(id)!;
   const p = playableAlg(c, 0);
   return (
-    <li className={cn("flex items-center gap-3 rounded-xl border bg-card p-3 transition-opacity", learned && "opacity-60")}>
-      <CaseDiagram id={id} label={`${c.name} diagram`} className="w-16 shrink-0 sm:w-20" />
-      <div className="min-w-0 flex-1">
-        <p className="font-semibold">{c.name}</p>
-        <AlgText alg={c.algorithms[0]} pre={p.pre} post={p.post} className="text-sm" />
-      </div>
-      <div className="flex shrink-0 items-center">
+    <li
+      className={cn(
+        "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-xl border bg-card p-3 transition-opacity",
+        learned && "opacity-60",
+      )}
+    >
+      <CaseDiagram id={id} label={`${c.name} diagram`} className="row-span-2 w-16 self-start" />
+      <div className="flex min-w-0 items-center gap-1">
+        <p className="min-w-0 flex-1 truncate font-semibold">{c.name}</p>
         <StatusCycleButton id={id} caseName={c.name} />
         <Link
           href={`/algorithms/${c.set}?case=${id}`}
@@ -324,6 +326,7 @@ function CaseRow({ id, learned, onRemove }: { id: string; learned: boolean; onRe
           <X className="size-4" aria-hidden="true" />
         </button>
       </div>
+      <AlgText alg={c.algorithms[0]} pre={p.pre} post={p.post} className="self-start text-sm" />
     </li>
   );
 }
